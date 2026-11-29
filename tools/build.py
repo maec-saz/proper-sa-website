@@ -199,7 +199,7 @@ PARTNERS = [
 SOLUTION_PARTNERS = [
     {"name": "Gruve AI", "light": True, "logo": "partners/gruve.png", "role": "AIOC and AI enablement"},
     {"name": "Assystem", "logo": "partners/assystem.png", "role": "BIM, NRM2, PSOC, NOC and digital twin"},
-    {"name": "Aarcalev", "light": True, "logo": "partners/aarcalev.png", "role": "Cybersecurity and SOC"},
+    {"name": "Aarcalev", "light": True, "logo": "partners/aarcalev-tech.png", "role": "Cybersecurity and SOC"},
     {"name": "Smart Solutions", "logo": "partners/smart-solutions.png", "role": "Data visualisation and integration design"},
 ]
 
