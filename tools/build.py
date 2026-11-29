@@ -1264,6 +1264,23 @@ def build_pages():
     return out
 
 
+_HTML_LINK = re.compile(r'(?<=["\'])([^"\'\s<>]*?)\.html(?=[#?"\'])')
+
+
+def _clean(m):
+    p = m.group(1)
+    if p == "index":
+        return "./"
+    if p.endswith("/index"):
+        return p[:-5]
+    return p
+
+
+def clean_urls(html):
+    """Links without the .html extension (GitHub Pages serves /about from about.html; old .html links still work)."""
+    return _HTML_LINK.sub(_clean, html)
+
+
 def main():
     global LANG
     out = build_pages()
@@ -1275,11 +1292,12 @@ def main():
         for m in sorted(MISSING):
             print("   ", repr(m))
     for path, html in out.items():
+        html = clean_urls(html)
         f = ROOT / path
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(html, encoding="utf-8")
     urls = [p for p in out if p != "404.html"]
-    sm = "\n".join(f"  <url><loc>{SITE}/{p.replace('index.html', '')}</loc></url>" for p in urls)
+    sm = "\n".join(f"  <url><loc>{SITE}/{p.replace('index.html', '').removesuffix('.html')}</loc></url>" for p in urls)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n', encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     print(f"Built {len(out)} pages")
