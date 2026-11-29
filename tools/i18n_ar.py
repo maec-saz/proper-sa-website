@@ -89,8 +89,8 @@ AR = {
     "From concept to completion — built to perform.": "من الفكرة إلى التسليم، بأداء يدوم.",
     "Spaces where stories become places.": "مساحات تتحوّل فيها القصص إلى أماكن.",
     "Event-ready infrastructure, on demand.": "بنية تحتية جاهزة للفعاليات، عند الطلب.",
-    "We design, supply and integrate the compute, AI and operations infrastructure that keeps organisations informed and in control — from GPU platforms and robotics to command centres that run around the clock.":
-        "نصمّم ونورّد ونُكامل بنية الحوسبة والذكاء الاصطناعي والعمليات التي تُبقي المؤسسات على اطلاع وتحكم دائمين، بدءًا من منصات GPU والروبوتات وصولًا إلى مراكز القيادة التي تعمل على مدار الساعة.",
+    "We design, supply and integrate the compute, AI and operations infrastructure that keeps organisations informed and in control — from GPU platforms and robotics to command centres that run around the clock — and secure it end to end, with cybersecurity and physical security converged into one protected environment.":
+        "نصمّم ونورّد ونُكامل بنية الحوسبة والذكاء الاصطناعي والعمليات التي تُبقي المؤسسات على اطلاع وتحكم دائمين، بدءًا من منصات GPU والروبوتات وصولًا إلى مراكز القيادة التي تعمل على مدار الساعة، ونؤمّنها بالكامل بدمج الأمن السيبراني والأمن المادي في بيئة محمية واحدة.",
     "From curved LED walls to operator consoles, we engineer audiovisual environments where every screen, signal and control surface works together — reliably, every day.":
         "من شاشات LED المنحنية إلى منصات المشغّلين، نهندس بيئات سمعية وبصرية تعمل فيها كل شاشة وإشارة ولوحة تحكم بتناغم وموثوقية كل يوم.",
     "We deliver commercial, residential and specialised buildings, interiors and infrastructure — combining planning, engineering and site expertise to build environments that last.":

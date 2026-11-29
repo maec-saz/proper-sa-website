@@ -41,7 +41,7 @@ CAPABILITIES = [
         "slug": "technology", "n": "01", "accent": "#8fa9c4",
         "name": "Technology & Intelligent Infrastructure", "short": "Technology",
         "tagline": "Intelligent systems for mission-critical operations.",
-        "intro": "We design, supply and integrate the compute, AI and operations infrastructure that keeps organisations informed and in control — from GPU platforms and robotics to command centres that run around the clock.",
+        "intro": "We design, supply and integrate the compute, AI and operations infrastructure that keeps organisations informed and in control — from GPU platforms and robotics to command centres that run around the clock — and secure it end to end, with cybersecurity and physical security converged into one protected environment.",
         "hero": "hd/tech-hero.jpg", "hero_caption": "",
         "services": [
             ("AI Enablement", "Readiness assessments, use-case delivery and the data foundations needed to put AI into production."),
@@ -686,34 +686,6 @@ BACKEND = [
 ]
 
 
-SECURITY_PILLARS = [
-    ("Cybersecurity", "Protecting the networks, data and systems an organisation runs on.",
-     ["Network and perimeter security", "Endpoint and server protection", "Identity and privileged access management",
-      "OT and building-systems security", "SIEM, monitoring and incident response"]),
-    ("Physical security", "Protecting the people, buildings and assets on every site.",
-     ["IP video surveillance and video analytics", "Access control and visitor management", "Perimeter intrusion detection",
-      "Intercom, alarms and emergency communication", "Guard tours and security operations"]),
-    ("Convergence", "One security picture, instead of two teams working apart.",
-     ["A unified SOC for cyber and physical events", "One identity for doors, devices and data",
-      "Correlated alerts across badges, cameras and networks", "Hardened cameras, controllers and IoT devices",
-      "Shared playbooks, reporting and audit trails"]),
-]
-
-
-def security_section():
-    cols = "".join(f'''
-      <article class="secv__col" data-reveal><span class="secv__n">{i + 1:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p>
-        <ul>{"".join(f"<li>{e(x)}</li>" for x in items)}</ul></article>''' for i, (t, d, items) in enumerate(SECURITY_PILLARS))
-    return f'''
-<section class="section secv" id="security">
-  <div class="wrap">
-    <div class="sec-head secv__head" data-reveal>{eyebrow("Converged security")}<h2 class="display-3">Cybersecurity and physical security, <em>managed as one.</em></h2>
-      <p class="sec-head__lead">Cameras, access controllers and building systems now sit on the same networks as an organisation’s data, so a gap in one exposes the other. We design cyber and physical security together, with shared monitoring, shared identity and one response, so threats are seen and handled across both.</p></div>
-    <div class="secv__grid">{cols}
-    </div>
-  </div>
-</section>'''
-
 
 def ops_wall():
     def xy(lon, lat):  # simple equirectangular projection into a 400×300 viewBox
@@ -1136,8 +1108,8 @@ def rental_reel():
 
 
 def svc_cols(n):
-    """Columns for a services grid: 2 for 4 items, otherwise 3 (the last card stretches to close the row)."""
-    return 2 if n in (2, 4) else 3
+    """Columns for a services grid: 4 for 8 items, 2 for 4 items, otherwise 3 (the last card stretches to close the row)."""
+    return 4 if n == 8 else 2 if n in (2, 4) else 3
 
 
 def proof_band(kind):
@@ -1189,7 +1161,6 @@ def capability_page(c, idx):
 </section>
 
 {ops_wall() if c["slug"] == "technology" else ""}
-{security_section() if c["slug"] == "technology" else ""}
 <section class="section section--tight gallery-sec"><div class="wrap gallery gallery--{len(c["gallery"])}">{gallery}</div>{gallery2}</section>
 {rental_reel() if c["slug"] == "rental" else ""}
 {proof_band("group") if c["slug"] in ("construction", "real-estate") else ""}
