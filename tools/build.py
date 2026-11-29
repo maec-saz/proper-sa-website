@@ -50,6 +50,8 @@ CAPABILITIES = [
             ("Command & Control Centres", "Real-time monitoring, analysis and decision-making environments for government and enterprise."),
             ("Network Operations Centres (NOC)", "Purpose-built NOCs combining visualisation, monitoring platforms and resilient infrastructure."),
             ("Security Operations Centres (SOC)", "SOC environments that bring analysts, processes and security tooling together in one space."),
+            ("Cybersecurity", "Network, endpoint, identity and OT security, with monitoring, detection and response built in from day one."),
+            ("Physical Security", "Video surveillance, access control, perimeter intrusion detection and visitor management for sites and campuses."),
         ],
         "gallery": [("hd/tech-gpu.jpg", "GPU & AI infrastructure"),
                     ("hd/tech-robotics.jpg", "Robotics"),
@@ -207,7 +209,7 @@ OFFICES = [
      "country": "Kingdom of Saudi Arabia", "map": "The Headquarters Business Park Jeddah"},
     {"city": "Jeddah", "role": "Pre-sales office", "address": "", "country": "Kingdom of Saudi Arabia", "map": "Jeddah Saudi Arabia"},
     {"city": "Riyadh", "role": "Riyadh office", "address": "", "country": "Kingdom of Saudi Arabia", "map": "Riyadh Saudi Arabia"},
-    {"city": "Hyderabad", "role": "India office", "address": "Hyderabad, Telangana", "country": "India", "map": "Hyderabad Telangana India"},
+    {"city": "India", "role": "India office", "address": "", "country": "", "map": ""},
 ]
 
 
@@ -220,13 +222,13 @@ def offices_section():
       <article class="office{" office--hq" if i == 0 else ""}" data-reveal>
         <span class="office__role">{e(o["role"])}</span>
         <h3>{e(o["city"])}</h3>
-        <p>{e(o["address"]) + "<br>" if o["address"] else ""}{e(o["country"])}</p>
-        <a class="office__map" href="https://www.google.com/maps/search/?api=1&amp;query={o["map"].replace(" ", "+")}" target="_blank" rel="noopener">View on map {arrow()}</a>
+        {"<p>" + (e(o["address"]) + "<br>" if o["address"] else "") + e(o["country"]) + "</p>" if o["country"] else ""}
+        {f'<a class="office__map" href="https://www.google.com/maps/search/?api=1&amp;query={o["map"].replace(" ", "+")}" target="_blank" rel="noopener">View on map {arrow()}</a>' if o["map"] else ""}
       </article>''' for i, o in enumerate(OFFICES))
     return f'''
 <section class="section offices" id="offices">
   <div class="wrap">
-    <div class="sec-head" data-reveal>{eyebrow("Our offices")}<h2 class="display-3">Jeddah, Riyadh <em>and Hyderabad.</em></h2></div>
+    <div class="sec-head" data-reveal>{eyebrow("Our offices")}<h2 class="display-3">Jeddah, Riyadh <em>and India.</em></h2></div>
     <div class="offices__grid">{cards}
     </div>
   </div>
@@ -302,7 +304,7 @@ def footer(r):
       <tbody><tr>
         <td><span class="offices-t__role">Headquarters</span><a href="{HQ_MAP}" target="_blank" rel="noopener">Headquarters Business Park, Al Corniche Road, Jeddah, KSA</a></td>
         <td><span class="offices-t__role">Pre-sales office</span><a href="{PRESALES_MAP}" target="_blank" rel="noopener">Gravita, Jameel Square, Jeddah, KSA</a></td>
-        <td><span class="offices-t__role">Branch offices</span><span>Riyadh, KSA</span><span>Hyderabad, Telangana, India</span></td>
+        <td><span class="offices-t__role">Branch offices</span><span>Riyadh, KSA</span><span>India</span></td>
       </tr></tbody>
     </table>
     <div class="footer__bottom">
@@ -422,7 +424,7 @@ def page(path, title, desc, body, active, body_class="", image="hd/tech-hero.jpg
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1{"&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Amiri:wght@400;700" if ar else ""}&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600{"&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600" if ar else ""}&display=swap">
 {pre}
 <link rel="stylesheet" href="{r}assets/css/site.css?v={ASSET_V["css"]}">
 <script src="{r}assets/js/site.js?v={ASSET_V["js"]}" defer></script>
@@ -682,6 +684,35 @@ BACKEND = [
     ("hd/be-cabling.jpg", "Structured cabling & fibre"),
     ("hd/be-power.jpg", "Critical power & UPS"),
 ]
+
+
+SECURITY_PILLARS = [
+    ("Cybersecurity", "Protecting the networks, data and systems an organisation runs on.",
+     ["Network and perimeter security", "Endpoint and server protection", "Identity and privileged access management",
+      "OT and building-systems security", "SIEM, monitoring and incident response"]),
+    ("Physical security", "Protecting the people, buildings and assets on every site.",
+     ["IP video surveillance and video analytics", "Access control and visitor management", "Perimeter intrusion detection",
+      "Intercom, alarms and emergency communication", "Guard tours and security operations"]),
+    ("Convergence", "One security picture, instead of two teams working apart.",
+     ["A unified SOC for cyber and physical events", "One identity for doors, devices and data",
+      "Correlated alerts across badges, cameras and networks", "Hardened cameras, controllers and IoT devices",
+      "Shared playbooks, reporting and audit trails"]),
+]
+
+
+def security_section():
+    cols = "".join(f'''
+      <article class="secv__col" data-reveal><span class="secv__n">{i + 1:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p>
+        <ul>{"".join(f"<li>{e(x)}</li>" for x in items)}</ul></article>''' for i, (t, d, items) in enumerate(SECURITY_PILLARS))
+    return f'''
+<section class="section secv" id="security">
+  <div class="wrap">
+    <div class="sec-head secv__head" data-reveal>{eyebrow("Converged security")}<h2 class="display-3">Cybersecurity and physical security, <em>managed as one.</em></h2>
+      <p class="sec-head__lead">Cameras, access controllers and building systems now sit on the same networks as an organisation’s data, so a gap in one exposes the other. We design cyber and physical security together, with shared monitoring, shared identity and one response, so threats are seen and handled across both.</p></div>
+    <div class="secv__grid">{cols}
+    </div>
+  </div>
+</section>'''
 
 
 def ops_wall():
@@ -992,7 +1023,7 @@ def about():
 {clients_section()}
 
 {image_band("hd/riyadh-night.jpg", "Our reach", "Delivering across <em>the Kingdom.</em>",
-            "Headquartered in Jeddah, with offices in Riyadh and Hyderabad, India, and an ambition that reaches across the GCC.")}
+            "Headquartered in Jeddah, with offices in Riyadh and India, and an ambition that reaches across the GCC.")}
 
 <section class="section">
   <div class="wrap">
@@ -1158,6 +1189,7 @@ def capability_page(c, idx):
 </section>
 
 {ops_wall() if c["slug"] == "technology" else ""}
+{security_section() if c["slug"] == "technology" else ""}
 <section class="section section--tight gallery-sec"><div class="wrap gallery gallery--{len(c["gallery"])}">{gallery}</div>{gallery2}</section>
 {rental_reel() if c["slug"] == "rental" else ""}
 {proof_band("group") if c["slug"] in ("construction", "real-estate") else ""}

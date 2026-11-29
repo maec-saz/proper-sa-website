@@ -212,8 +212,8 @@ AR = {
     "Selected work": "أعمال مختارة",
     "All projects": "جميع المشاريع",
     "Next capability": "المجال التالي",
-    "Technology & Intelligent Infrastructure by PROPER Developments: AI Enablement, GPU Solutions, Robotics, Command & Control Centres, Network Operations Centres (NOC), Security Operations Centres (SOC).":
-        "التقنية والبنية التحتية الذكية من PROPER Developments: تمكين الذكاء الاصطناعي، حلول GPU، الروبوتات، مراكز القيادة والتحكم، مراكز عمليات الشبكات (NOC)، مراكز العمليات الأمنية (SOC).",
+    "Technology & Intelligent Infrastructure by PROPER Developments: AI Enablement, GPU Solutions, Robotics, Command & Control Centres, Network Operations Centres (NOC), Security Operations Centres (SOC), Cybersecurity, Physical Security.":
+        "التقنية والبنية التحتية الذكية من PROPER Developments: تمكين الذكاء الاصطناعي، حلول GPU، الروبوتات، مراكز القيادة والتحكم، مراكز عمليات الشبكات (NOC)، مراكز العمليات الأمنية (SOC)، الأمن السيبراني، الأمن المادي.",
     "Audiovisual & Integrated Solutions by PROPER Developments: Professional AV Solutions, LED Display Solutions, Control Room Solutions, Operator Consoles, Integrated Technology Systems.":
         "الأنظمة السمعية والبصرية والحلول المتكاملة من PROPER Developments: الحلول السمعية والبصرية الاحترافية، حلول شاشات LED، حلول غرف التحكم، منصات المشغّلين، أنظمة التقنية المتكاملة.",
     "Construction & Development by PROPER Developments: Construction, Interior Fit-Out, Infrastructure Development.":
@@ -841,3 +841,40 @@ AR_PATTERNS = [
     (r"Capability (\d+)", r"المجال \1"),
     (r"Compare: (.+) and (.+)", lambda m: "مقارنة: " + AR.get(m.group(1), m.group(1)) + " و" + AR.get(m.group(2), m.group(2))),
 ]
+
+
+# Converged security / branch office
+AR.update({
+    'Branch office': 'مكتب فرعي',
+    'Headquartered in Jeddah, with offices in Riyadh and India, and an ambition that reaches across the GCC.': 'مقرنا الرئيسي في جدة، ولدينا مكاتب في الرياض والهند، وطموح يمتد عبر دول الخليج.',
+    'Saudi Arabia': 'المملكة العربية السعودية',
+    'and India.': 'والهند.',
+    'Cybersecurity': 'الأمن السيبراني',
+    'Network, endpoint, identity and OT security, with monitoring, detection and response built in from day one.': 'أمن الشبكات والأجهزة الطرفية والهوية والتقنيات التشغيلية، مع المراقبة والرصد والاستجابة منذ اليوم الأول.',
+    'Physical Security': 'الأمن المادي',
+    'Video surveillance, access control, perimeter intrusion detection and visitor management for sites and campuses.': 'المراقبة بالفيديو والتحكم في الدخول وكشف التسلل المحيطي وإدارة الزوار للمواقع والمجمعات.',
+    'Converged security': 'الأمن المتكامل',
+    'Cybersecurity and physical security,': 'الأمن السيبراني والأمن المادي،',
+    'managed as one.': 'تحت إدارة واحدة.',
+    'Cameras, access controllers and building systems now sit on the same networks as an organisation’s data, so a gap in one exposes the other. We design cyber and physical security together, with shared monitoring, shared identity and one response, so threats are seen and handled across both.': 'أصبحت الكاميرات وأنظمة التحكم في الدخول وأنظمة المباني تعمل على الشبكات نفسها التي تحمل بيانات المؤسسة، فأي ثغرة في أحدهما تكشف الآخر. لذلك نصمم الأمن السيبراني والأمن المادي معًا، بمراقبة مشتركة وهوية موحدة واستجابة واحدة، لتُرصد التهديدات وتُعالج عبر الجانبين.',
+    'Protecting the networks, data and systems an organisation runs on.': 'حماية الشبكات والبيانات والأنظمة التي تعتمد عليها المؤسسة.',
+    'Network and perimeter security': 'أمن الشبكات والمحيط',
+    'Endpoint and server protection': 'حماية الأجهزة الطرفية والخوادم',
+    'Identity and privileged access management': 'إدارة الهوية والصلاحيات المميزة',
+    'OT and building-systems security': 'أمن التقنيات التشغيلية وأنظمة المباني',
+    'SIEM, monitoring and incident response': 'إدارة المعلومات والأحداث الأمنية والمراقبة والاستجابة للحوادث',
+    'Physical security': 'الأمن المادي',
+    'Protecting the people, buildings and assets on every site.': 'حماية الأفراد والمباني والأصول في كل موقع.',
+    'IP video surveillance and video analytics': 'المراقبة بالفيديو عبر الشبكة وتحليلات الفيديو',
+    'Access control and visitor management': 'التحكم في الدخول وإدارة الزوار',
+    'Perimeter intrusion detection': 'كشف التسلل المحيطي',
+    'Intercom, alarms and emergency communication': 'الاتصال الداخلي والإنذار واتصالات الطوارئ',
+    'Guard tours and security operations': 'جولات الحراسة والعمليات الأمنية',
+    'Convergence': 'التكامل',
+    'One security picture, instead of two teams working apart.': 'صورة أمنية واحدة، بدلًا من فريقين يعملان بمعزل عن بعضهما.',
+    'A unified SOC for cyber and physical events': 'مركز عمليات أمنية موحد للأحداث السيبرانية والمادية',
+    'One identity for doors, devices and data': 'هوية واحدة للأبواب والأجهزة والبيانات',
+    'Correlated alerts across badges, cameras and networks': 'تنبيهات مترابطة بين بطاقات الدخول والكاميرات والشبكات',
+    'Hardened cameras, controllers and IoT devices': 'تحصين الكاميرات ووحدات التحكم وأجهزة إنترنت الأشياء',
+    'Shared playbooks, reporting and audit trails': 'إجراءات استجابة وتقارير وسجلات تدقيق مشتركة',
+})
