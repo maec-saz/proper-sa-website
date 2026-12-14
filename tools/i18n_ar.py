@@ -79,7 +79,7 @@ AR = {
     "Our partners": "شركاؤنا",
 
     # ---------------------------------------------------------------- capabilities (names, taglines, intros)
-    "Command & Control Centres and Intelligent Infrastructure": "مراكز القيادة والتحكم والبنية التحتية الذكية",
+    "Command & Control Centers / Intelligent Infrastructure": "مراكز القيادة والتحكم / البنية التحتية الذكية",
     "Audiovisual & Integrated Solutions": "الأنظمة السمعية والبصرية والحلول المتكاملة",
     "Construction & Development": "الإنشاءات والتطوير",
     "Museums & Immersive Experiences": "المتاحف والتجارب الغامرة",
@@ -122,7 +122,7 @@ AR = {
     "Robotics": "الروبوتات",
     "Service and delivery robotics, integrated with your facilities, systems and day-to-day operations.":
         "روبوتات الخدمة والتوصيل، متكاملة مع منشآتك وأنظمتك وعملياتك اليومية.",
-    "Command & Control Centres": "مراكز القيادة والتحكم",
+    "Command & Control Centers": "مراكز القيادة والتحكم",
     "Real-time monitoring, analysis and decision-making environments for government and enterprise.":
         "بيئات للمراقبة والتحليل واتخاذ القرار في الوقت الفعلي للجهات الحكومية والمؤسسات.",
     "Network Operations Centres (NOC)": "مراكز عمليات الشبكات (NOC)",
@@ -212,7 +212,7 @@ AR = {
     "Selected work": "أعمال مختارة",
     "All projects": "جميع المشاريع",
     "Next capability": "المجال التالي",
-    "Command & Control Centres and Intelligent Infrastructure by PROPER Developments: AI Enablement, GPU Solutions, Robotics, Command & Control Centres, Network Operations Centres (NOC), Security Operations Centres (SOC), Cybersecurity, Physical Security.":
+    "Command & Control Centers / Intelligent Infrastructure by PROPER Developments: AI Enablement, GPU Solutions, Robotics, Command & Control Centers, Network Operations Centres (NOC), Security Operations Centres (SOC), Cybersecurity, Physical Security.":
         "مراكز القيادة والتحكم والبنية التحتية الذكية من PROPER Developments: تمكين الذكاء الاصطناعي، حلول GPU، الروبوتات، مراكز القيادة والتحكم، مراكز عمليات الشبكات (NOC)، مراكز العمليات الأمنية (SOC)، الأمن السيبراني، الأمن المادي.",
     "Audiovisual & Integrated Solutions by PROPER Developments: Professional AV Solutions, LED Display Solutions, Control Room Solutions, Operator Consoles, Integrated Technology Systems.":
         "الأنظمة السمعية والبصرية والحلول المتكاملة من PROPER Developments: الحلول السمعية والبصرية الاحترافية، حلول شاشات LED، حلول غرف التحكم، منصات المشغّلين، أنظمة التقنية المتكاملة.",
@@ -544,7 +544,7 @@ AR = {
     'Mixed-use & hospitality': 'مشاريع متعددة الاستخدامات وفندقية',
     'Next discipline': 'التخصص التالي',
     'Previous discipline': 'التخصص السابق',
-    'PROPER Developments, a MIDRAR company, delivers command & control centres and intelligent infrastructure, audiovisual, construction, architecture & engineering, real estate development, museums & immersive experiences and exhibition rental across Saudi Arabia.': 'تقدّم PROPER Developments، إحدى شركات مدرار، حلول مراكز القيادة والتحكم والبنية التحتية الذكية، والأنظمة السمعية والبصرية، والإنشاءات والعمارة والهندسة، والتطوير العقاري، والمتاحف والتجارب الغامرة، وتأجير المعارض في أنحاء المملكة العربية السعودية.',
+    'PROPER Developments, a MIDRAR company, delivers command & control centers / intelligent infrastructure, audiovisual, construction, architecture & engineering, real estate development, museums & immersive experiences and exhibition rental across Saudi Arabia.': 'تقدّم PROPER Developments، إحدى شركات مدرار، حلول مراكز القيادة والتحكم والبنية التحتية الذكية، والأنظمة السمعية والبصرية، والإنشاءات والعمارة والهندسة، والتطوير العقاري، والمتاحف والتجارب الغامرة، وتأجير المعارض في أنحاء المملكة العربية السعودية.',
     'Places that create lasting value.': 'وجهات تصنع قيمة تدوم.',
     'Portfolio & Programme Management': 'إدارة المحافظ والبرامج',
     'Project management & supervision': 'إدارة المشروع والإشراف',
@@ -561,7 +561,7 @@ AR = {
     'Six integrated business verticals — engineered to work together, from the first concept to long-term operation.': 'ستة قطاعات أعمال متكاملة، صُممت لتعمل معًا من الفكرة الأولى حتى التشغيل طويل الأمد.',
     'Souq 7 Mixed-Use': 'سوق 7 متعدد الاستخدامات',
     'Structural, mechanical, electrical and infrastructure engineering, coordinated across disciplines.': 'الهندسة الإنشائية والميكانيكية والكهربائية وهندسة البنية التحتية، بتنسيق كامل بين التخصصات.',
-    'Command & control centres and intelligent infrastructure, audiovisual & integrated solutions, construction, architecture & engineering, real estate development, museums & immersive experiences, and exhibition & equipment rental.': 'مراكز القيادة والتحكم والبنية التحتية الذكية، والأنظمة السمعية والبصرية والحلول المتكاملة، والإنشاءات والعمارة والهندسة، والتطوير العقاري، والمتاحف والتجارب الغامرة، وتأجير المعارض والمعدات.',
+    'Command & control centers / intelligent infrastructure, audiovisual & integrated solutions, construction, architecture & engineering, real estate development, museums & immersive experiences, and exhibition & equipment rental.': 'مراكز القيادة والتحكم والبنية التحتية الذكية، والأنظمة السمعية والبصرية والحلول المتكاملة، والإنشاءات والعمارة والهندسة، والتطوير العقاري، والمتاحف والتجارب الغامرة، وتأجير المعارض والمعدات.',
     'Technology, construction, real estate development and immersive experiences — delivered by one multidisciplinary team.': 'التقنية والإنشاءات والتطوير العقاري والتجارب الغامرة، يقدّمها فريق واحد متعدد التخصصات.',
     'Umm Al-Qura University': 'جامعة أم القرى',
     'Value Engineering': 'الهندسة القيمية',
@@ -747,7 +747,7 @@ AR = {
     'View on map': 'عرض على الخريطة',
     'Offices in Jeddah, Riyadh and Hyderabad': 'مكاتب في جدة والرياض وحيدر آباد',
     'Headquartered in Jeddah, with offices in Riyadh and Hyderabad, India, and an ambition that reaches across the GCC.': 'مقرنا الرئيسي في جدة، ولدينا مكاتب في الرياض وحيدر آباد في الهند، وطموح يمتد عبر دول الخليج.',
-    'Since 2007, we have grown from a technology and infrastructure integrator into a partner across six disciplines: command and control centres and intelligent infrastructure, audiovisual systems, construction, architecture and engineering, real estate development, museums and immersive experiences, and exhibition and equipment rental.': 'منذ عام 2007، تطورنا من شركة لتكامل التقنية والبنية التحتية إلى شريك في ستة تخصصات: مراكز القيادة والتحكم والبنية التحتية الذكية، والأنظمة السمعية والبصرية، والإنشاءات والعمارة والهندسة، والتطوير العقاري، والمتاحف والتجارب الغامرة، وتأجير المعارض والمعدات.',
+    'Since 2007, we have grown from a technology and infrastructure integrator into a partner across six disciplines: command and control centers / intelligent infrastructure, audiovisual systems, construction, architecture and engineering, real estate development, museums and immersive experiences, and exhibition and equipment rental.': 'منذ عام 2007، تطورنا من شركة لتكامل التقنية والبنية التحتية إلى شريك في ستة تخصصات: مراكز القيادة والتحكم والبنية التحتية الذكية، والأنظمة السمعية والبصرية، والإنشاءات والعمارة والهندسة، والتطوير العقاري، والمتاحف والتجارب الغامرة، وتأجير المعارض والمعدات.',
     'Jeddah, Kingdom of Saudi Arabia': 'جدة، المملكة العربية السعودية',
     'Also in Riyadh and Hyderabad, India.': 'ولدينا مكاتب أيضًا في الرياض وحيدر آباد، الهند.',
     'Saudi': 'أرامكو',

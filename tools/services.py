@@ -1,4 +1,4 @@
-"""Service detail pages for Command & Control Centres and Intelligent Infrastructure.
+"""Service detail pages for Command & Control Centers / Intelligent Infrastructure.
 
 Each entry becomes capabilities/technology/<slug>.html (and the Arabic twin under ar/).
 Copy is descriptive (what we deliver and how), not claims about specific projects.
@@ -69,7 +69,7 @@ TECH_SERVICES = [
         ],
     },
     {
-        "slug": "command-control-centres", "name": "Command & Control Centres",
+        "slug": "command-control-centres", "name": "Command & Control Centers",
         "tagline": "One room. One picture. Faster decisions.",
         "image": "hd/cr-traffic.jpg", "image2": "hd/cr-emergency.jpg",
         "intro": "We design and deliver command and control centres where operators see everything that matters and act on it quickly. From the room layout and video wall to the consoles, software and backend systems, every part is engineered to work as one, around the clock.",
