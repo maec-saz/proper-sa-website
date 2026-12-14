@@ -878,3 +878,14 @@ AR.update({
     'Hardened cameras, controllers and IoT devices': 'تحصين الكاميرات ووحدات التحكم وأجهزة إنترنت الأشياء',
     'Shared playbooks, reporting and audit trails': 'إجراءات استجابة وتقارير وسجلات تدقيق مشتركة',
 })
+
+# Partners page: strategic technology partners; WhatsApp button
+AR.update({
+    "Strategic technology partners": "شركاء التقنية الاستراتيجيون",
+    "Global Expertise. Integrated Solutions.": "خبرة عالمية. حلول متكاملة.",
+    "Lasting Impact.": "أثر دائم.",
+    "Bringing together specialized expertise in AI, BIM, digital twins, cybersecurity, data intelligence, advanced visualization and digital infrastructure to deliver intelligent, connected and future-ready environments.":
+        "نجمع خبرات متخصصة في الذكاء الاصطناعي ونمذجة معلومات البناء (BIM) والتوائم الرقمية والأمن السيبراني وذكاء البيانات والعرض المرئي المتقدم والبنية التحتية الرقمية، لنقدّم بيئات ذكية ومترابطة وجاهزة للمستقبل.",
+    "Chat with us": "تحدث معنا",
+    "Chat with us on WhatsApp": "تحدث معنا عبر واتساب",
+})
