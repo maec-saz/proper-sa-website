@@ -11,6 +11,11 @@ from html import escape as e, unescape
 import re
 from pathlib import Path
 import json
+import os
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from services import TECH_SERVICES
+SVC_SLUG = {x["name"]: x["slug"] for x in TECH_SERVICES}
 
 LANG = "en"          # set per build in main(): "en" or "ar"
 
@@ -39,7 +44,7 @@ COMPANY = {
 CAPABILITIES = [
     {
         "slug": "technology", "n": "01", "accent": "#8fa9c4",
-        "name": "Technology & Intelligent Infrastructure", "short": "Technology",
+        "name": "Command & Control Centres and Intelligent Infrastructure", "short": "Command & Control",
         "tagline": "Intelligent systems for mission-critical operations.",
         "intro": "We design, supply and integrate the compute, AI and operations infrastructure that keeps organisations informed and in control — from GPU platforms and robotics to command centres that run around the clock — and secure it end to end, with cybersecurity and physical security converged into one protected environment.",
         "hero": "hd/tech-hero.jpg", "hero_caption": "",
@@ -653,7 +658,7 @@ def home():
 {cta_band()}
 '''
     return page("index.html", "PROPER Developments | Building Intelligent Environments. Enabling Tomorrow.",
-                "PROPER Developments, a MIDRAR company, delivers technology & intelligent infrastructure, audiovisual, construction, architecture & engineering, real estate development, museums & immersive experiences and exhibition rental across Saudi Arabia.",
+                "PROPER Developments, a MIDRAR company, delivers command & control centres and intelligent infrastructure, audiovisual, construction, architecture & engineering, real estate development, museums & immersive experiences and exhibition rental across Saudi Arabia.",
                 body, "index.html", "has-hero is-home", image="hd/hero-panorama.jpg", preload=None, jsonld=ORG_LD)
 
 
@@ -922,7 +927,7 @@ def about():
     <div data-reveal>{eyebrow("Who we are")}<h2 class="display-3">One partner, from <em>concept to completion.</em></h2></div>
     <div class="prose" data-reveal>
       <p class="lead">PROPER Developments is a Saudi multidisciplinary company that designs, builds and integrates the environments where organisations operate, engage and grow.</p>
-      <p>Since {COMPANY["founded"]}, we have grown from a technology and infrastructure integrator into a partner across six disciplines: technology and intelligent infrastructure, audiovisual systems, construction, architecture and engineering, real estate development, museums and immersive experiences, and exhibition and equipment rental.</p>
+      <p>Since {COMPANY["founded"]}, we have grown from a technology and infrastructure integrator into a partner across six disciplines: command and control centres and intelligent infrastructure, audiovisual systems, construction, architecture and engineering, real estate development, museums and immersive experiences, and exhibition and equipment rental.</p>
       <p>From command centres and LED environments to buildings, destinations and brand experiences, we bring engineering discipline and creative ambition to every project, and deliver it with one accountable team: consultancy and design, supply and construction, integration and commissioning, and long-term support.</p>
     </div>
   </div>
@@ -1035,14 +1040,14 @@ def capabilities_overview():
       <span class="capblock__n">{c["n"]}</span>
       <h2 class="display-3"><a href="{{r}}capabilities/{c["slug"]}.html">{e(c["name"])}</a></h2>
       <p class="capblock__tag">{e(c["tagline"])}</p>
-      <ul class="tags">{"".join(f"<li>{e(s[0])}</li>" for s in c["services"])}</ul>
+      <ul class="tags">{"".join(f'<li><a href="{{r}}capabilities/technology/{SVC_SLUG[s[0]]}.html">{e(s[0])}</a></li>' if s[0] in SVC_SLUG and c["slug"] == "technology" else f"<li>{e(s[0])}</li>" for s in c["services"])}</ul>
       <a class="link" href="{{r}}capabilities/{c["slug"]}.html">Explore {e(c["short"])} {arrow()}</a>
     </div>
   </article>''' for c in CAPABILITIES)
     body = page_hero("Our <em>Expertise</em>", "Six integrated business verticals — engineered to work together, from the first concept to long-term operation.",
                      "hd/capabilities-hero.jpg", "", "What We Do") + f'''
 <section class="section capblocks"><div class="wrap">{blocks}</div></section>'''
-    return page("capabilities.html", "Our Expertise", "Technology & intelligent infrastructure, audiovisual & integrated solutions, construction, architecture & engineering, real estate development, museums & immersive experiences, and exhibition & equipment rental.",
+    return page("capabilities.html", "Our Expertise", "Command & control centres and intelligent infrastructure, audiovisual & integrated solutions, construction, architecture & engineering, real estate development, museums & immersive experiences, and exhibition & equipment rental.",
                 body, "capabilities.html", "has-hero")
 
 
@@ -1145,7 +1150,15 @@ def proof_band(kind):
 def capability_page(c, idx):
     n_svc, cols = len(c["services"]), svc_cols(len(c["services"]))
     last_span = cols - (n_svc % cols) + 1 if n_svc % cols else 1
-    services = "".join(f'''<li class="svccard" data-reveal{f' style="grid-column:span {last_span}"' if i == n_svc - 1 and last_span > 1 else ""}><span class="svccard__n">{i + 1:02d}</span><h3>{e(s[0])}</h3><p>{e(s[1])}</p></li>''' for i, s in enumerate(c["services"]))
+    detail = {x["name"]: x["slug"] for x in TECH_SERVICES} if c["slug"] == "technology" else {}
+    def card(i, sv):
+        span = f' style="grid-column:span {last_span}"' if i == n_svc - 1 and last_span > 1 else ""
+        if sv[0] in detail:
+            return (f'<li class="svccard svccard--link" data-reveal{span}><span class="svccard__n">{i + 1:02d}</span>'
+                    f'<h3><a href="{{r}}capabilities/{c["slug"]}/{detail[sv[0]]}.html">{e(sv[0])}</a></h3><p>{e(sv[1])}</p>'
+                    f'<span class="svccard__more" aria-hidden="true">Learn more {arrow()}</span></li>')
+        return f'<li class="svccard" data-reveal{span}><span class="svccard__n">{i + 1:02d}</span><h3>{e(sv[0])}</h3><p>{e(sv[1])}</p></li>'
+    services = "".join(card(i, sv) for i, sv in enumerate(c["services"]))
     fig = lambda src, cap: f'<figure data-reveal>{img(src, cap or c["name"], sizes="(max-width: 640px) 100vw, 50vw")}{f"<figcaption>{e(cap)}</figcaption>" if cap else ""}</figure>'
     gallery = "".join(fig(src, cap) for src, cap in c["gallery"])
     gallery2 = "".join(fig(src, cap) for src, cap in c.get("gallery2", []))
@@ -1185,7 +1198,7 @@ def capability_page(c, idx):
 
 def partners():
     body = page_hero("Technology Partners <em>&amp; Distribution</em>", "We work with global technology leaders — and distribute selected brands — to deliver proven, supported solutions in the Kingdom.",
-                     "hd/network-cables.jpg", "", "Partners") + f'''
+                     "hd/partners-hero.jpg", "", "Partners") + f'''
 <section class="section section--stone">
   <div class="wrap">
     <div class="sec-head partners__head" data-reveal>{eyebrow("Technology partners & distribution")}<h2 class="display-3">Global brands, <em>delivered locally.</em></h2></div>
@@ -1258,11 +1271,65 @@ def not_found():
     return page("404.html", "Page not found", "Page not found.", body, "", "is-contact")
 
 
+def service_page(sv, idx):
+    """Detail page for one Command & Control service: capabilities/technology/<slug>.html"""
+    c = CAPABILITIES[0]
+    deliver = "".join(f'<li class="svccard" data-reveal><span class="svccard__n">{i + 1:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(sv["deliver"]))
+    uses = "".join(f"<li>{e(u)}</li>" for u in sv["uses"])
+    outcomes = "".join(f'<li data-reveal><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in sv["outcomes"])
+    others = "".join((f'<li><a href="{{r}}capabilities/technology/{o["slug"]}.html"><span>{i + 1:02d}</span>{e(o["name"])}{arrow()}</a></li>'
+                      if o is not sv else f'<li><a class="is-current" aria-current="page"><span>{i + 1:02d}</span>{e(o["name"])}</a></li>')
+                     for i, o in enumerate(TECH_SERVICES))
+    nxt = TECH_SERVICES[(idx + 1) % len(TECH_SERVICES)]
+    steps = [("Consult", "Requirements, users, site and success criteria."), ("Design", "Engineering, technology selection and value engineering."),
+             ("Deliver", "Supply, construction, installation and integration."), ("Support", "Commissioning, training, maintenance and upgrades.")]
+    body = page_hero(e(sv["name"]), e(sv["tagline"]), sv["image"], "", f'{c["short"]} · {idx + 1:02d}', c["accent"]) + f'''
+<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="{{r}}capabilities.html">Our Expertise</a><span aria-hidden="true">/</span><a href="{{r}}capabilities/technology.html">{e(c["name"])}</a><span aria-hidden="true">/</span><span aria-current="page">{e(sv["name"])}</span></nav>
+<section class="section cap-over svcd" style="--accent:{c["accent"]}">
+  <div class="wrap">
+    <div class="cap-over__intro" data-reveal><div class="cap-over__side">{eyebrow("Overview")}<p class="cap-over__count"><b>{len(sv["deliver"]):02d}</b><span>What we deliver</span></p></div><p class="cap-intro">{e(sv["intro"])}</p></div>
+    <ol class="svcgrid svcgrid--3 svcgrid--even">{deliver}</ol>
+  </div>
+</section>
+<section class="section section--tight svcd-split" style="--accent:{c["accent"]}">
+  <div class="wrap svcd-split__grid">
+    <figure class="svcd-split__media" data-reveal>{img(sv["image2"], sv["name"], sizes="(max-width: 980px) 100vw, 50vw")}</figure>
+    <div class="svcd-split__body" data-reveal>
+      {eyebrow("Where it is used")}<ul class="tags">{uses}</ul>
+      {eyebrow("What you gain")}<ul class="svcd-gains">{outcomes}</ul>
+    </div>
+  </div>
+</section>
+<section class="section section--stone">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>{eyebrow("Approach")}<h2 class="display-3">One team, every stage</h2></div>
+    <ol class="steps">{"".join(f'<li data-reveal><span>{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(steps))}</ol>
+  </div>
+</section>
+<section class="section svcd-more" style="--accent:{c["accent"]}">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>{eyebrow("Related services")}<h2 class="display-3">Explore our other services.</h2></div>
+    <ul class="svcd-more__list" data-reveal>{others}</ul>
+  </div>
+</section>
+{cta_band("Talk to us about " + sv["name"] + ".")}
+<section class="next-cap" style="--accent:{c["accent"]}">
+  <a class="wrap next-cap__link" href="{{r}}capabilities/technology/{nxt["slug"]}.html">
+    <span class="eyebrow">Next service</span>
+    <span class="display-2">{e(nxt["name"])} {arrow()}</span>
+  </a>
+</section>'''
+    return page(f'capabilities/technology/{sv["slug"]}.html', sv["name"], sv["intro"],
+                body, "capabilities.html", "has-hero", image=sv["image"])
+
+
 def build_pages():
     out = {"index.html": home(), "about.html": about(), "capabilities.html": capabilities_overview(),
            "partners.html": partners(), "contact.html": contact(), "404.html": not_found()}
     for i, c in enumerate(CAPABILITIES):
         out[f'capabilities/{c["slug"]}.html'] = capability_page(c, i)
+    for i, sv in enumerate(TECH_SERVICES):
+        out[f'capabilities/technology/{sv["slug"]}.html'] = service_page(sv, i)
     return out
 
 
@@ -1293,8 +1360,12 @@ def main():
         print(f"{len(MISSING)} untranslated Arabic strings:")
         for m in sorted(MISSING):
             print("   ", repr(m))
+    preview = os.environ.get("PROPER_PREVIEW") == "1"   # review copy: keep .html links, keep search engines out
     for path, html in out.items():
-        html = clean_urls(html)
+        if preview:
+            html = html.replace("<head>", '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
+        else:
+            html = clean_urls(html)
         f = ROOT / path
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(html, encoding="utf-8")
