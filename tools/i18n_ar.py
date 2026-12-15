@@ -1149,3 +1149,5 @@ for _mod in ("svc_audiovisual", "svc_construction", "svc_real_estate", "svc_muse
             AR.setdefault(_k, _v)
     except ModuleNotFoundError:
         pass
+
+AR_PATTERNS.append((r"Back to (.+)", lambda m: "العودة إلى " + AR.get(m.group(1), m.group(1))))

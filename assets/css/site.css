@@ -1767,3 +1767,16 @@ em { font-family: inherit; font-style: normal; font-weight: inherit; letter-spac
 }
 .hero--pano .hero__kicker { color: rgba(236, 238, 241, .92); text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
 @media (max-width: 760px) { .hero--pano .hero__kicker { font-size: 11px; letter-spacing: .1em; } }
+
+/* Service pages: back button to the discipline's service list */
+#services { scroll-margin-top: 110px; }
+.svcbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding-top: 22px; }
+.svcbar .crumbs { padding-top: 0; }
+.svc-back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid rgba(255, 255, 255, .22);
+  color: #f3f2ef; font-size: 14px; letter-spacing: .01em; transition: border-color .25s ease, background-color .25s ease; }
+.svc-back:hover, .svc-back:focus-visible { border-color: var(--accent, #fff); background: rgba(255, 255, 255, .05); }
+.svc-back .i-arrow { width: 18px; height: 18px; transform: rotate(180deg); transition: transform .25s ease; }
+.svc-back:hover .i-arrow { transform: rotate(180deg) translateX(3px); }
+[dir="rtl"] .svc-back .i-arrow { transform: none; }
+[dir="rtl"] .svc-back:hover .i-arrow { transform: translateX(3px); }
+@media (max-width: 600px) { .svcbar { gap: 12px; } .svcbar .crumbs { width: 100%; } }

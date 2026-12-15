@@ -1180,7 +1180,7 @@ def capability_page(c, idx):
 <section class="section cap-over" style="--accent:{c["accent"]}">
   <div class="wrap">
     <div class="cap-over__intro" data-reveal><div class="cap-over__side">{eyebrow("Overview")}<p class="cap-over__count"><b>{n_svc:02d}</b><span>Core services</span></p></div><p class="cap-intro">{e(c["intro"])}</p></div>
-    <ol class="svcgrid svcgrid--{svc_cols(len(c["services"]))}">{services}</ol>
+    <ol class="svcgrid svcgrid--{svc_cols(len(c["services"]))}" id="services">{services}</ol>
   </div>
 </section>
 
@@ -1293,7 +1293,7 @@ def service_page(c, svlist, sv, idx):
     steps = [("Consult", "Requirements, users, site and success criteria."), ("Design", "Engineering, technology selection and value engineering."),
              ("Deliver", "Supply, construction, installation and integration."), ("Support", "Commissioning, training, maintenance and upgrades.")]
     body = page_hero(e(sv["name"]), e(sv["tagline"]), sv["image"], "", f'{c["short"]} · {idx + 1:02d}', c["accent"]) + f'''
-<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="{{r}}capabilities.html">Our Expertise</a><span aria-hidden="true">/</span><a href="{{r}}capabilities/{c["slug"]}.html">{e(c["name"])}</a><span aria-hidden="true">/</span><span aria-current="page">{e(sv["name"])}</span></nav>
+<div class="wrap svcbar"><a class="svc-back" href="{{r}}capabilities/{c["slug"]}.html#services">{arrow()}<span>Back to {e(c["short"])}</span></a><nav class="crumbs" aria-label="Breadcrumb"><a href="{{r}}capabilities.html">Our Expertise</a><span aria-hidden="true">/</span><a href="{{r}}capabilities/{c["slug"]}.html">{e(c["name"])}</a><span aria-hidden="true">/</span><span aria-current="page">{e(sv["name"])}</span></nav></div>
 <section class="section cap-over svcd" style="--accent:{c["accent"]}">
   <div class="wrap">
     <div class="cap-over__intro" data-reveal><div class="cap-over__side">{eyebrow("Overview")}<p class="cap-over__count"><b>{len(sv["deliver"]):02d}</b><span>What we deliver</span></p></div><p class="cap-intro">{e(sv["intro"])}</p></div>
