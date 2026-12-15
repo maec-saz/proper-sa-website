@@ -15,7 +15,16 @@ import os
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
 from services import TECH_SERVICES
-SVC_SLUG = {x["name"]: x["slug"] for x in TECH_SERVICES}
+import importlib as _importlib
+# Service detail pages per discipline: capabilities/<discipline>/<service>.html
+SERVICES = {"technology": TECH_SERVICES}
+for _cap, _mod in [("audiovisual", "svc_audiovisual"), ("construction", "svc_construction"), ("real-estate", "svc_real_estate"),
+                   ("museums", "svc_museums"), ("rental", "svc_rental")]:
+    try:
+        SERVICES[_cap] = _importlib.import_module(_mod).SERVICES
+    except ModuleNotFoundError:
+        pass
+SVC_SLUG = {(cap, x["name"]): x["slug"] for cap, lst in SERVICES.items() for x in lst}
 
 LANG = "en"          # set per build in main(): "en" or "ar"
 
@@ -1041,7 +1050,7 @@ def capabilities_overview():
       <span class="capblock__n">{c["n"]}</span>
       <h2 class="display-3"><a href="{{r}}capabilities/{c["slug"]}.html">{e(c["name"])}</a></h2>
       <p class="capblock__tag">{e(c["tagline"])}</p>
-      <ul class="tags">{"".join(f'<li><a href="{{r}}capabilities/technology/{SVC_SLUG[s[0]]}.html">{e(s[0])}</a></li>' if s[0] in SVC_SLUG and c["slug"] == "technology" else f"<li>{e(s[0])}</li>" for s in c["services"])}</ul>
+      <ul class="tags">{"".join(f'<li><a href="{{r}}capabilities/{c["slug"]}/{SVC_SLUG[(c["slug"], s[0])]}.html">{e(s[0])}</a></li>' if (c["slug"], s[0]) in SVC_SLUG else f"<li>{e(s[0])}</li>" for s in c["services"])}</ul>
       <a class="link" href="{{r}}capabilities/{c["slug"]}.html">Explore {e(c["short"])} {arrow()}</a>
     </div>
   </article>''' for c in CAPABILITIES)
@@ -1151,7 +1160,7 @@ def proof_band(kind):
 def capability_page(c, idx):
     n_svc, cols = len(c["services"]), svc_cols(len(c["services"]))
     last_span = cols - (n_svc % cols) + 1 if n_svc % cols else 1
-    detail = {x["name"]: x["slug"] for x in TECH_SERVICES} if c["slug"] == "technology" else {}
+    detail = {x["name"]: x["slug"] for x in SERVICES.get(c["slug"], [])}
     def card(i, sv):
         span = f' style="grid-column:span {last_span}"' if i == n_svc - 1 and last_span > 1 else ""
         if sv[0] in detail:
@@ -1272,20 +1281,19 @@ def not_found():
     return page("404.html", "Page not found", "Page not found.", body, "", "is-contact")
 
 
-def service_page(sv, idx):
-    """Detail page for one Command & Control service: capabilities/technology/<slug>.html"""
-    c = CAPABILITIES[0]
+def service_page(c, svlist, sv, idx):
+    """Detail page for one service of discipline c: capabilities/<discipline>/<service>.html"""
     deliver = "".join(f'<li class="svccard" data-reveal><span class="svccard__n">{i + 1:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(sv["deliver"]))
     uses = "".join(f"<li>{e(u)}</li>" for u in sv["uses"])
     outcomes = "".join(f'<li data-reveal><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in sv["outcomes"])
-    others = "".join((f'<li><a href="{{r}}capabilities/technology/{o["slug"]}.html"><span>{i + 1:02d}</span>{e(o["name"])}{arrow()}</a></li>'
+    others = "".join((f'<li><a href="{{r}}capabilities/{c["slug"]}/{o["slug"]}.html"><span>{i + 1:02d}</span>{e(o["name"])}{arrow()}</a></li>'
                       if o is not sv else f'<li><a class="is-current" aria-current="page"><span>{i + 1:02d}</span>{e(o["name"])}</a></li>')
-                     for i, o in enumerate(TECH_SERVICES))
-    nxt = TECH_SERVICES[(idx + 1) % len(TECH_SERVICES)]
+                     for i, o in enumerate(svlist))
+    nxt = svlist[(idx + 1) % len(svlist)]
     steps = [("Consult", "Requirements, users, site and success criteria."), ("Design", "Engineering, technology selection and value engineering."),
              ("Deliver", "Supply, construction, installation and integration."), ("Support", "Commissioning, training, maintenance and upgrades.")]
     body = page_hero(e(sv["name"]), e(sv["tagline"]), sv["image"], "", f'{c["short"]} · {idx + 1:02d}', c["accent"]) + f'''
-<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="{{r}}capabilities.html">Our Expertise</a><span aria-hidden="true">/</span><a href="{{r}}capabilities/technology.html">{e(c["name"])}</a><span aria-hidden="true">/</span><span aria-current="page">{e(sv["name"])}</span></nav>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="{{r}}capabilities.html">Our Expertise</a><span aria-hidden="true">/</span><a href="{{r}}capabilities/{c["slug"]}.html">{e(c["name"])}</a><span aria-hidden="true">/</span><span aria-current="page">{e(sv["name"])}</span></nav>
 <section class="section cap-over svcd" style="--accent:{c["accent"]}">
   <div class="wrap">
     <div class="cap-over__intro" data-reveal><div class="cap-over__side">{eyebrow("Overview")}<p class="cap-over__count"><b>{len(sv["deliver"]):02d}</b><span>What we deliver</span></p></div><p class="cap-intro">{e(sv["intro"])}</p></div>
@@ -1315,12 +1323,12 @@ def service_page(sv, idx):
 </section>
 {cta_band("Talk to us about " + sv["name"] + ".")}
 <section class="next-cap" style="--accent:{c["accent"]}">
-  <a class="wrap next-cap__link" href="{{r}}capabilities/technology/{nxt["slug"]}.html">
+  <a class="wrap next-cap__link" href="{{r}}capabilities/{c["slug"]}/{nxt["slug"]}.html">
     <span class="eyebrow">Next service</span>
     <span class="display-2">{e(nxt["name"])} {arrow()}</span>
   </a>
 </section>'''
-    return page(f'capabilities/technology/{sv["slug"]}.html', sv["name"], sv["intro"],
+    return page(f'capabilities/{c["slug"]}/{sv["slug"]}.html', sv["name"], sv["intro"],
                 body, "capabilities.html", "has-hero", image=sv["image"])
 
 
@@ -1329,8 +1337,10 @@ def build_pages():
            "partners.html": partners(), "contact.html": contact(), "404.html": not_found()}
     for i, c in enumerate(CAPABILITIES):
         out[f'capabilities/{c["slug"]}.html'] = capability_page(c, i)
-    for i, sv in enumerate(TECH_SERVICES):
-        out[f'capabilities/technology/{sv["slug"]}.html'] = service_page(sv, i)
+    for c in CAPABILITIES:
+        svlist = SERVICES.get(c["slug"], [])
+        for i, sv in enumerate(svlist):
+            out[f'capabilities/{c["slug"]}/{sv["slug"]}.html'] = service_page(c, svlist, sv, i)
     return out
 
 

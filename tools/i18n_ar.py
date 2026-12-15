@@ -1140,3 +1140,12 @@ AR.update({
     "From mission-critical command centers and intelligent infrastructure to landmark developments and immersive destinations, we bring design, construction and technology together under one multidisciplinary team.":
         "من مراكز القيادة والتحكم للمهام الحرجة والبنية التحتية الذكية إلى المشاريع التطويرية البارزة والوجهات الغامرة، نجمع التصميم والإنشاء والتقنية معًا ضمن فريق واحد متعدد التخصصات.",
 })
+
+# Arabic for the service detail pages of the other disciplines (tools/svc_*.py); existing translations win.
+import importlib as _il
+for _mod in ("svc_audiovisual", "svc_construction", "svc_real_estate", "svc_museums", "svc_rental"):
+    try:
+        for _k, _v in _il.import_module(_mod).AR.items():
+            AR.setdefault(_k, _v)
+    except ModuleNotFoundError:
+        pass
