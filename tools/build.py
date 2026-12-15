@@ -624,8 +624,9 @@ def home():
   <div class="hero__grade" aria-hidden="true"></div>
 
   <div class="wrap hero__content">
-    <h1 class="hero__title"><span class="line"><span>{COMPANY["statement"]}</span></span></h1>
-    <p class="hero__lead">Technology, construction, real estate development and immersive experiences — delivered by one multidisciplinary team.</p>
+    <p class="eyebrow eyebrow--light hero__kicker">Design • Build • Integrate • Experience</p>
+    <h1 class="hero__title"><span class="line"><span>Engineering Intelligent Spaces.</span></span><span class="line"><span>Creating Extraordinary Experiences.</span></span></h1>
+    <p class="hero__lead">From mission-critical command centers and intelligent infrastructure to landmark developments and immersive destinations, we bring design, construction and technology together under one multidisciplinary team.</p>
   </div>
 
   <div class="hp__caps">{hero_caps()}</div>

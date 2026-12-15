@@ -1131,3 +1131,12 @@ AR.update({
     "Evidence when needed": "أدلة عند الحاجة",
     "Recorded video and event logs for investigations.": "تسجيلات فيديو وسجلات أحداث للتحقيقات.",
 })
+
+# Home hero (Dec 2026)
+AR.update({
+    "Design • Build • Integrate • Experience": "تصميم • بناء • تكامل • تجربة",
+    "Engineering Intelligent Spaces.": "نهندس مساحات ذكية.",
+    "Creating Extraordinary Experiences.": "ونصنع تجارب استثنائية.",
+    "From mission-critical command centers and intelligent infrastructure to landmark developments and immersive destinations, we bring design, construction and technology together under one multidisciplinary team.":
+        "من مراكز القيادة والتحكم للمهام الحرجة والبنية التحتية الذكية إلى المشاريع التطويرية البارزة والوجهات الغامرة، نجمع التصميم والإنشاء والتقنية معًا ضمن فريق واحد متعدد التخصصات.",
+})
