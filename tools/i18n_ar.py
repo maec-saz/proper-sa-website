@@ -1151,3 +1151,10 @@ for _mod in ("svc_audiovisual", "svc_construction", "svc_real_estate", "svc_muse
         pass
 
 AR_PATTERNS.append((r"Back to (.+)", lambda m: "العودة إلى " + AR.get(m.group(1), m.group(1))))
+AR.update({
+    "Audiovisual": "الأنظمة السمعية والبصرية",
+    "Construction & Engineering": "الإنشاءات والهندسة",
+    "Museums & Immersive": "المتاحف والتجارب الغامرة",
+    "Real Estate": "التطوير العقاري",
+    "Rental": "التأجير",
+})
