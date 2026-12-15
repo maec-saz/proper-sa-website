@@ -1,4 +1,4 @@
-"""Service detail pages for Command & Control Centers / Intelligent Infrastructure.
+"""Service detail pages for Command & Control Centers / Digital Infrastructure.
 
 Each entry becomes capabilities/technology/<slug>.html (and the Arabic twin under ar/).
 Copy is descriptive (what we deliver and how), not claims about specific projects.

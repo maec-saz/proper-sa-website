@@ -44,7 +44,7 @@ COMPANY = {
 CAPABILITIES = [
     {
         "slug": "technology", "n": "01", "accent": "#8fa9c4",
-        "name": "Command & Control Centers / Intelligent Infrastructure", "short": "Command & Control",
+        "name": "Command & Control Centers / Digital Infrastructure", "short": "Command & Control",
         "tagline": "Intelligent systems for mission-critical operations.",
         "intro": "We design, supply and integrate the compute, AI and operations infrastructure that keeps organisations informed and in control — from GPU platforms and robotics to command centres that run around the clock — and secure it end to end, with cybersecurity and physical security converged into one protected environment.",
         "hero": "hd/tech-hero.jpg", "hero_caption": "",
@@ -658,7 +658,7 @@ def home():
 {cta_band()}
 '''
     return page("index.html", "PROPER Developments | Building Intelligent Environments. Enabling Tomorrow.",
-                "PROPER Developments, a MIDRAR company, delivers command & control centers / intelligent infrastructure, audiovisual, construction, architecture & engineering, real estate development, museums & immersive experiences and exhibition rental across Saudi Arabia.",
+                "PROPER Developments, a MIDRAR company, delivers command & control centers / digital infrastructure, audiovisual, construction, architecture & engineering, real estate development, museums & immersive experiences and exhibition rental across Saudi Arabia.",
                 body, "index.html", "has-hero is-home", image="hd/hero-panorama.jpg", preload=None, jsonld=ORG_LD)
 
 
@@ -927,7 +927,7 @@ def about():
     <div data-reveal>{eyebrow("Who we are")}<h2 class="display-3">One partner, from <em>concept to completion.</em></h2></div>
     <div class="prose" data-reveal>
       <p class="lead">PROPER Developments is a Saudi multidisciplinary company that designs, builds and integrates the environments where organisations operate, engage and grow.</p>
-      <p>Since {COMPANY["founded"]}, we have grown from a technology and infrastructure integrator into a partner across six disciplines: command and control centers / intelligent infrastructure, audiovisual systems, construction, architecture and engineering, real estate development, museums and immersive experiences, and exhibition and equipment rental.</p>
+      <p>Since {COMPANY["founded"]}, we have grown from a technology and infrastructure integrator into a partner across six disciplines: command and control centers / digital infrastructure, audiovisual systems, construction, architecture and engineering, real estate development, museums and immersive experiences, and exhibition and equipment rental.</p>
       <p>From command centres and LED environments to buildings, destinations and brand experiences, we bring engineering discipline and creative ambition to every project, and deliver it with one accountable team: consultancy and design, supply and construction, integration and commissioning, and long-term support.</p>
     </div>
   </div>
@@ -1047,7 +1047,7 @@ def capabilities_overview():
     body = page_hero("Our <em>Expertise</em>", "Six integrated business verticals — engineered to work together, from the first concept to long-term operation.",
                      "hd/capabilities-hero.jpg", "", "What We Do") + f'''
 <section class="section capblocks"><div class="wrap">{blocks}</div></section>'''
-    return page("capabilities.html", "Our Expertise", "Command & control centers / intelligent infrastructure, audiovisual & integrated solutions, construction, architecture & engineering, real estate development, museums & immersive experiences, and exhibition & equipment rental.",
+    return page("capabilities.html", "Our Expertise", "Command & control centers / digital infrastructure, audiovisual & integrated solutions, construction, architecture & engineering, real estate development, museums & immersive experiences, and exhibition & equipment rental.",
                 body, "capabilities.html", "has-hero")
 
 
